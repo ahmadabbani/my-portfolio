@@ -2,6 +2,12 @@ import { projectCatalog } from "./project-catalog";
 
 // Presentation metadata only. All project text comes from the original catalog.
 const presentation = {
+  "25": {
+    "imageWidth": 1920,
+    "imageHeight": 758,
+    "tone": "blue",
+    "imageAlt": "Analytics Expertise ERP dashboard with sales, finance, delivery, payroll, operations and reporting workspaces"
+  },
   "23": {
     "imageWidth": 1200,
     "imageHeight": 591,
@@ -14,16 +20,22 @@ const presentation = {
     "tone": "rose",
     "imageAlt": "Monarc cosmetics storefront with monochrome photography and red lipstick"
   },
+  "24": {
+    "imageWidth": 1920,
+    "imageHeight": 960,
+    "tone": "slate",
+    "imageAlt": "Ali Media homepage with bold typography and a gallery of campaign stills"
+  },
   "0": {
     "imageWidth": 1366,
     "imageHeight": 584,
     "tone": "slate"
   },
   "1": {
-    "imageWidth": 1335,
-    "imageHeight": 580,
+    "imageWidth": 1920,
+    "imageHeight": 901,
     "tone": "blue",
-    "imageAlt": "Mediaex digital agency homepage with a navy background and yellow typography"
+    "imageAlt": "SEEN digital agency homepage with a navy background and yellow typography"
   },
   "2": {
     "imageWidth": 1350,
@@ -46,8 +58,9 @@ const presentation = {
     "tone": "mint"
   },
   "5": {
-    "imageWidth": 1366,
-    "imageHeight": 653,
+    "imageWidth": 1906,
+    "imageHeight": 953,
+    "imageAlt": "ZakTalks admin dashboard showing account growth, enrollments and lesson completion",
     "tone": "blue"
   },
   "6": {
@@ -56,14 +69,27 @@ const presentation = {
     "tone": "mint"
   },
   "7": {
-    "imageWidth": 1358,
-    "imageHeight": 626,
+    "imageWidth": 1920,
+    "imageHeight": 960,
+    "imageAlt": "ArchiArt digital printing and signage homepage featuring a billboard and branded van",
     "tone": "rose"
+  },
+  "26": {
+    "imageWidth": 1920,
+    "imageHeight": 960,
+    "imageAlt": "RnH Solutions homepage with navy and blue lettering beside a security camera",
+    "tone": "blue"
   },
   "8": {
     "imageWidth": 1100,
     "imageHeight": 474,
     "tone": "sand"
+  },
+  "27": {
+    "imageWidth": 1909,
+    "imageHeight": 755,
+    "tone": "sand",
+    "imageAlt": "The Philosophy Project jewelry storefront with a full-width campaign video and collection links"
   },
   "9": {
     "imageWidth": 1366,
@@ -100,20 +126,10 @@ const presentation = {
     "imageHeight": 575,
     "tone": "rose"
   },
-  "16": {
-    "imageWidth": 1342,
-    "imageHeight": 580,
-    "tone": "sand"
-  },
   "17": {
     "imageWidth": 1073,
     "imageHeight": 648,
     "tone": "slate"
-  },
-  "18": {
-    "imageWidth": 1078,
-    "imageHeight": 631,
-    "tone": "sand"
   },
   "19": {
     "imageWidth": 1366,
@@ -131,6 +147,7 @@ const technologyNames = {
   "liquid.png": "Liquid",
   "calendly.png": "Calendly",
   "react.png": "React",
+  typescript: "TypeScript",
   "motion.svg": "Framer Motion",
   "supabase.png": "Supabase",
   "nodejs.svg": "Node.js",
@@ -142,6 +159,8 @@ const technologyNames = {
   "php.png": "PHP",
   "mysql.png": "MySQL",
   "stripe.svg": "Stripe",
+  resend: "Resend",
+  cloudflare: "Cloudflare",
   "tailwind.png": "Tailwind CSS",
   "nextjs.png": "Next.js",
   "express.png": "Express",
@@ -171,4 +190,4 @@ export const allProjects = projectCatalog.map((project, index) => ({
   type: project.stack.includes("shopify.png") ? "shopify" : /full-stack|^web application$|^ecommerce$/i.test(project.category) ? "applications" : "websites",
 }));
 
-export const featuredProjects = [23, 22, 1].map(id => allProjects.find(project => project.id === id));
+export const featuredProjects = allProjects.slice(0, 3);

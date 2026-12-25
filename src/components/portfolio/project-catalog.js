@@ -1,17 +1,34 @@
 // Canonical project descriptions and metadata. Descriptions are preserved from the original portfolio.
 export const projectCatalog = [
   {
-    id: 23,
-    title: "TenMiles Agency",
-    category: "Customized Shopify",
-    fullDesc: `Built a fully customized Shopify website for TenMiles, a marketing agency, designed to showcase the brand, services, and portfolio through a modern and interactive digital experience.
+    id: 5,
+    title: "ZakTalks",
+    category: "Full-Stack Web Application",
+    fullDesc: `ZakTalks is a learning management system for selling and delivering online courses. I built it with Next.js and Supabase, integrating Stripe payments, a custom YouTube course player, and automated emails through Resend and Vercel Cron. Cloudflare Turnstile protects sign-ins, and the admin dashboard includes course analytics and role-based access control.
 
-The website was developed locally using Shopify CLI with custom Shopify Liquid theme development, creating a unique storefront beyond standard Shopify limitations. It features advanced animations, interactive 3D models, and dynamic UI dashboards designed to present agency results, case studies, and services in an engaging and professional way.
+Courses combine video lessons with assessments. I built a custom player using the YouTube IFrame Player API to track playback events, including pauses and changes in playback speed. The server verifies watch time to measure lesson progress and determine when to unlock the next lesson. From their dashboard, learners can track progress across courses, review assessment results, access certificates, and check their payment history or download receipts.
 
-Integrated Google Calendly into the website with a customized embedded booking experience, allowing visitors to schedule meetings directly within the site through a branded interface instead of being redirected to an external page. The service and portfolio sections were built with custom layouts, visual storytelling, animated dashboards, and interactive elements to deliver a premium agency experience combining modern design, advanced functionality, and seamless user interaction.`,
-    stack: ["shopify.png", "liquid.png", "calendly.png"],
-    image: "tenmiles0.jpg",
-    liveUrl: "https://tenmilesagency.com",
+The admin panel covers course publishing, assessments, enrollments, certificates, and payments. Admins can set rules for coupons, reward points, and first-purchase discounts. Analytics dashboards show how courses compare on enrollment, average progress, and completion rates. Staff can explore individual modules, video engagement, and assessment results to see where learners may need support.
+
+I implemented role-based access control so admins can create staff accounts and choose which tools and actions are available to the Creator role. For example, creators can be given permission to edit lessons without access to payment records. A searchable audit log shows who created, updated, or deleted courses, modules, and lessons, and when.
+
+I automated emails across registration, payments, and course progress using Resend. New learners receive verification and welcome emails, and purchases trigger payment receipts and account setup instructions when needed. A scheduled Vercel Cron job checks for inactive learners and sends personalized reminders based on their progress, with a direct link back to the course. It also retries failed receipt deliveries.
+
+Cloudflare Turnstile and server-side rate limiting protect sign-ins from automated abuse. The payment workflow verifies Stripe webhooks and checks the amount paid before granting course access, with safeguards against processing the same event twice.`,
+    stack: ["nextjs.png", "supabase.png", "stripe.svg", "resend", "cloudflare", "vercel5.png"],
+    image: "zaktalks-dashboard.png",
+    liveUrl: "https://zaktalks.com",
+  },
+  {
+    id: 1,
+    title: "SEEN Agency",
+    category: "full-stack Web Application",
+    fullDesc: `Modern website developed for SEEN, a digital marketing agency, built with React and Framer Motion for smooth, brand-aligned animations, with Supabase powering the backend services. The website focuses on showcasing the agency’s identity, offerings, partnerships, and team, providing a clear and engaging presentation of the company and its work. It includes a dynamic portfolio section with a filtering system that allows visitors to explore projects in a clean and structured way.
+The platform also features a Careers section, where users can view open positions and submit applications directly, including CV uploads and relevant details.
+Powered by Supabase for backend services, authentication, and database management. A secure, role-based admin dashboard allows administrators to fully manage the portfolio (add, edit, and delete projects), manage career listings (create, update, and remove positions), and review and manage job applications submitted by users. The system also supports admin user management, including creating new admin accounts.`,
+    stack: ["react.png", "motion.svg", "supabase.png"],
+    image: "seen.png",
+    liveUrl: "https://seenmedia.agency/",
   },
   {
     id: 22,
@@ -27,6 +44,69 @@ The final result is a fully customized, polished, and scalable Shopify store wit
     liveUrl: "https://wearemonarc.shop",
   },
   {
+    id: 24,
+    title: "Ali Media",
+    category: "Customized Shopify",
+    fullDesc: `I designed and built a custom Shopify website for Ali Media, a creative agency specializing in photography and video production. I carried the agency’s visual identity across the site through bold typography, a black-and-white palette, and motion inspired by the pacing of its videos. The layouts put the agency’s work first and make it easy for visitors to explore services, compare packages, and book a call.
+
+I built an interactive portfolio inspired by Instagram Highlights and Stories. Each thumbnail expands into a vertical viewer where visitors can swipe through projects or press and hold to pause. Directional 3D transitions carry one clip into the next, with progress bars synced to playback.
+
+I developed the theme locally with Shopify CLI, using Liquid for reusable sections and JavaScript and CSS for the responsive layouts, custom playback controls, and animations.`,
+    stack: ["shopify.png", "liquid.png", "javascript.png", "css.png"],
+    image: "ali-media.jpg",
+    liveUrl: "https://aliabodaher.com/",
+  },
+  {
+    id: 25,
+    title: "Analytics Expertise ERP",
+    category: "Full-Stack Web Application",
+    fullDesc: `I’m building a custom enterprise resource planning (ERP) system for Analytics Expertise. It connects sales, client contracts, service delivery, finance, and payroll so teams can follow a project from the first quotation through to payment and see what it costs to deliver.
+
+Sales staff and administrators can track leads, prepare itemized quotations, and turn an approved quote into a service agreement. The client receives a private link to review the deliverables, contract PDFs, and payment schedule, then sign electronically. A single database transaction records the signature, closes the deal, links the client record, activates the agreed services, and clears outstanding sales follow-ups.
+
+Finance can issue separate invoices for each payment stage, apply partial payments, and manage receipts, credits, refunds, and expenses. The double-entry ledger keeps service revenue separate from client advertising funds. Management reports count service fees as payments come in, so an unpaid invoice doesn’t inflate revenue.
+
+Each employee record includes a work schedule, compensation history, and transport allowances. A shared calendar tracks attendance, time off, and field assignments. Each month, staff can review timesheets, preview pay, check adjustments, and finalize payslips. Salary payments are tracked separately, including outstanding balances. The system also supports daily and monthly freelance rates.
+
+Delivery teams log client hours and book field sessions. The ERP combines those records with role-based cost rates to compare service costs against agreed prices and report margins by client and package. Managers can review sales conversion, profit and loss, and break-even figures, then export monthly reports to Excel.
+
+I built the application with Next.js, TypeScript, and Supabase. PostgreSQL row-level security and role-based permissions control access to client, financial, and employee records. A shared follow-up view brings together pending sales tasks, collections, contract end dates, and payroll reviews.
+
+The system is still in development and testing. Automated client reminders and recurring invoice generation are not yet implemented. The screenshot shows an early version of the dashboard and does not reflect the final design or the full scope of the system.`,
+    stack: ["nextjs.png", "typescript", "react.png", "supabase.png", "postgres.png"],
+    image: "analytics-expertise-erp.png",
+    liveUrl: "https://erp.analytics-expertise.com/",
+  },
+  {
+    id: 8,
+    title: "LSD NGO",
+    category: "Frontend Web Application",
+    fullDesc: ` Leadership for Sustainable Development (LSD) is a Lebanese NGO
+                focused on social justice and civic engagement. I developed a
+                user-friendly, modern website that showcases their projects,
+                galleries, programs, and donation options, providing clear
+                access to all their initiatives. The site is designed with
+                simplicity and responsiveness in mind, making it easy for
+                visitors to explore content, learn about their work, and engage
+                with the organization online.`,
+    stack: ["javascript.png", "php.png"],
+    image: "lsd.jpg",
+    liveUrl: "https://lsdlebanon.org/",
+  },
+  {
+    id: 23,
+    title: "TenMiles Agency",
+    category: "Customized Shopify",
+    fullDesc: `Built a fully customized Shopify website for TenMiles, a marketing agency, designed to showcase the brand, services, and portfolio through a modern and interactive digital experience.
+
+The website was developed locally using Shopify CLI with custom Shopify Liquid theme development, creating a unique storefront beyond standard Shopify limitations. It features advanced animations, interactive 3D models, and dynamic UI dashboards designed to present agency results, case studies, and services in an engaging and professional way.
+
+Integrated Google Calendly into the website with a customized embedded booking experience, allowing visitors to schedule meetings directly within the site through a branded interface instead of being redirected to an external page. The service and portfolio sections were built with custom layouts, visual storytelling, animated dashboards, and interactive elements to deliver a premium agency experience combining modern design, advanced functionality, and seamless user interaction.`,
+    stack: ["shopify.png", "liquid.png", "calendly.png"],
+    image: "tenmiles0.jpg",
+    liveUrl: "https://tenmilesagency.com",
+  },
+  {
     id: 0,
     title: "Electric Power Solutions",
     category: "Web Application",
@@ -39,17 +119,6 @@ The final result is a fully customized, polished, and scalable Shopify store wit
     stack: ["react.png", "motion.svg"],
     image: "eps00.jpg",
     liveUrl: "https://electric-power-solution.com/",
-  },
-  {
-    id: 1,
-    title: "Mediaex Agency",
-    category: "full-stack Web Application",
-    fullDesc: `Modern website developed for Mediaex, a digital marketing agency, built with React and Framer Motion for smooth, brand-aligned animations, with Supabase powering the backend services. The website focuses on showcasing the agency’s identity, offerings, partnerships, and team, providing a clear and engaging presentation of the company and its work. It includes a dynamic portfolio section with a filtering system that allows visitors to explore projects in a clean and structured way.
-The platform also features a Careers section, where users can view open positions and submit applications directly, including CV uploads and relevant details.
-Powered by Supabase for backend services, authentication, and database management. A secure, role-based admin dashboard allows administrators to fully manage the portfolio (add, edit, and delete projects), manage career listings (create, update, and remove positions), and review and manage job applications submitted by users. The system also supports admin user management, including creating new admin accounts.`,
-    stack: ["react.png", "motion.svg", "supabase.png"],
-    image: "mediaex00.png",
-    liveUrl: "https://mediaex-agency.com/",
   },
   {
     id: 2,
@@ -119,15 +188,6 @@ The system is built with PHP, MySQL, JavaScript, and integrates Stripe for secur
     liveUrl: "https://hhd-lb.org",
   },
   {
-    id: 5,
-    title: "Zaktalks",
-    category: "Full-Stack Web Application",
-    fullDesc: `Zaktalks is a Learning Management System (LMS) built for selling and managing online courses. The platform is developed using Next.js with Supabase for authentication, database, and cloud services. It includes a secure authentication system allowing users to register and log in, with automated email notifications for account and system actions. The platform supports a flexible discount system, including coupons, points-based discounts, and first-purchase discounts, all automatically applied based on user eligibility. Users can purchase courses and complete payments through Stripe, with secure online transactions and automated emails confirming purchases and related actions. Each user has a dashboard displaying enrolled courses, course progress, lesson tracking, assessments, and certificates generated upon course completion. Course content is structured into modules and lessons, with progress tracking at the lesson level. Assessments are integrated to evaluate user progress throughout the course. The platform includes a full admin panel for managing courses, lessons, modules, assessments, users, payments, and discounts. Admins can create and update courses at any time, manage coupons and discount rules, control point systems, set first-purchase discounts, and monitor user activity and transactions. "The platform is currently under development and will be launched online soon."`,
-    stack: ["nextjs.png", "supabase.png", "stripe.svg"],
-    image: "zaktalks000.jpg",
-    liveUrl: "zaktalks.vercel.app",
-  },
-  {
     id: 6,
     title: "Bermuda Store",
     category: "full-stack Web Application",
@@ -156,35 +216,39 @@ The system is built with PHP, MySQL, JavaScript, and integrates Stripe for secur
   {
     id: 7,
     title: "Archiart",
-    category: "Ecommerce",
-    fullDesc: `Full-stack eCommerce website built for Archiart, a Lebanese
+    category: "Full-Stack Web Application",
+    fullDesc: `Full-stack website built for Archiart, a Lebanese
                 printing services company. The platform reflects the brand’s
                 strong identity, featuring an elegant services showcase and a
-                dynamic portfolio with modern filtering. Includes a complete
-                shop system with product filtering, cart, checkout, and email
-                forwarding. A powerful admin dashboard allows full control over
-                portfolio projects and shop items (create, edit, delete, manage
-                availability, prices, and brands). Built with Supabase for
+                dynamic portfolio with modern filtering. A powerful admin
+                dashboard allows admins to create, edit, and delete portfolio
+                projects. Built with Supabase for
                 authentication, database, and backend services.`,
     stack: ["javascript.png", "supabase.png"],
-    image: "archiart.png",
+    image: "archiart-hero.jpg",
     liveUrl: "https://archiart.com.lb/",
   },
   {
-    id: 8,
-    title: "LSD NGO ",
-    category: "Frontend Web Application",
-    fullDesc: ` Leadership for Sustainable Development (LSD) is a Lebanese NGO
-                focused on social justice and civic engagement. I developed a
-                user-friendly, modern website that showcases their projects,
-                galleries, programs, and donation options, providing clear
-                access to all their initiatives. The site is designed with
-                simplicity and responsiveness in mind, making it easy for
-                visitors to explore content, learn about their work, and engage
-                with the organization online.`,
-    stack: ["javascript.png", "php.png"],
-    image: "lsd.jpg",
-    liveUrl: "https://lsdlebanon.org/",
+    id: 26,
+    title: "RnH Solutions",
+    category: "Corporate Website",
+    fullDesc: `I designed the website for RnH Solutions, a company that integrates security, communication, and building systems. The company’s navy and blue branding carries through the site, with clear typography and product photography that make its services easy to explore.
+
+Each of the five solution pages has its own accent color and icon, from green for communications to orange for parking and entrance systems. A consistent layout helps clients compare options, while a simple photo gallery lets them browse completed installations and see the company’s work in context.`,
+    stack: ["html.png", "css.png", "javascript.png"],
+    image: "rnh-hero.jpg",
+    liveUrl: "https://rnh-solutions.com/",
+  },
+  {
+    id: 27,
+    title: "The Philosophy Project",
+    category: "Customized Shopify",
+    fullDesc: `I customized The Philosophy Project’s Shopify store to give each jewelry collection its own visual identity. Full-width video, editorial photography, and close-ups of individual pieces set the mood for each collection, while consistent serif typography and understated navigation tie the store together.
+
+I used Shopify CLI and Liquid to build custom sections that pair the stories behind the jewelry with pieces customers can shop directly. Shoppers can filter and sort collections, explore product galleries, choose available options, and complete their purchase through Shopify Checkout.`,
+    stack: ["shopify.png", "liquid.png"],
+    image: "thephilosophyproject-img.png",
+    liveUrl: "https://thephilosophyproject.co/",
   },
   {
     id: 9,
@@ -292,22 +356,6 @@ The website also presents the company’s departments and services, publishes ne
     liveUrl: "https://netflix-react-9af7f.web.app/",
   },
   {
-    id: 16,
-    title: "Ecommerce",
-    category: "Full-Stack Web Application",
-    fullDesc: ` The eCommerce site is driven by a robust full-stack solution utilizing Next.js for an engaging and responsive user experience. Integration with Strapi CMS facilitates efficient content management, while Clerk ensures secure and seamless user authentication. The interface is styled using Chakra UI for a modern and accessible design. Stripe is employed for secure transaction processing, enabling users to view their cart, manage items, and place orders with ease. This project is not yet completed and is currently paused.`,
-    stack: [
-      "nextjs.png",
-      "nodejs.svg",
-      "strapi.png",
-      "clerk.jpg",
-      "chakra.png",
-      "stripe.svg",
-    ],
-    image: "ecom.png",
-    liveUrl: "https://nextjs-ecommerce-strapi-cms.vercel.app",
-  },
-  {
     id: 17,
     title: "Social Platform",
     category: "Full-Stack Social Platform",
@@ -323,22 +371,6 @@ The application is styled using Chakra UI, a simple, modular, and accessible com
     liveUrl: " https://react-social-media-c4fc7.web.app",
   },
 
-  {
-    id: 18,
-    title: "Architecture Showcase Website",
-    category: "Frontend Web Application",
-    fullDesc: `  The “Architecture Showcase Website” is a sleek, user-friendly
-                platform built with React. It’s a Single Page Application (SPA)
-                with a modern layout, featuring dynamic galleries powered by
-                Swiper. The site optimizes performance using React Lazy Load for
-                images. Users can explore a variety of architectural projects
-                from different categories, with detailed insights into each
-                project. It’s a testament to the power and flexibility of modern
-                web technologies.`,
-    stack: ["react.png", "html.png", "css.png"],
-    image: "architect.jpg",
-    liveUrl: "https://ahmadabbani.github.io/React--Architect-Website/",
-  },
   {
     id: 19,
     title: "News Homepage",
